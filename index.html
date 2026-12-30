@@ -1,27 +1,79 @@
 <!DOCTYPE html>
+<!-- K-Level: Korean Deck — static build 2026-12-31.r1 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https:; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self' https:; manifest-src 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="color-scheme" content="light" />
+  <meta name="application-name" content="K-Level: Korean Deck" />
   <title>K-Level: Korean Deck — Understand real Korean without subtitles</title>
   <meta name="description" content="Collect 12 handcrafted everyday Korean cards, take the 5-question K-Level check, and climb the weekly league. One word, its real nuance, an original 2-line dialogue. Free to start — no loot boxes, ever." />
   <meta name="theme-color" content="#16152B" />
+  <link rel="canonical" href="https://godkal.github.io/k-level-korean-deck/" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="K-Level: Korean Deck" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="K-Level: Korean Deck — Understand real Korean without subtitles" />
   <meta property="og:description" content="Collect everyday Korean cards — one word, its real nuance, an original 2-line dialogue. Free Season 1 deck of 12 cards. No loot boxes." />
   <meta property="og:url" content="https://godkal.github.io/k-level-korean-deck/" />
   <meta property="og:image" content="https://godkal.github.io/k-level-korean-deck/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="K-Level: Korean Deck — three sample Korean cards: 진짜?, 눈치, 정" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="K-Level: Korean Deck" />
   <meta name="twitter:description" content="Understand real Korean without subtitles — collect 12 everyday cards and climb the weekly league." />
+  <meta name="twitter:image" content="https://godkal.github.io/k-level-korean-deck/og-image.png" />
+  <meta name="twitter:image:alt" content="K-Level: Korean Deck — three sample Korean cards: 진짜?, 눈치, 정" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "K-Level: Korean Deck",
+        "url": "https://godkal.github.io/k-level-korean-deck/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "inLanguage": ["en", "ko"],
+        "description": "Collect everyday Korean cards — one word, its real nuance, an original 2-line dialogue, and a 1-question check. Free Season 1 deck of 12 cards, a 5-question K-Level placement check, a weekly league preview, and a shareable result card PNG.",
+        "isAccessibleForFree": true,
+        "offers": [
+          { "@type": "Offer", "name": "Free plan", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Founder's Pass (lifetime)", "price": "19", "priceCurrency": "USD" }
+        ],
+        "publisher": { "@type": "Organization", "name": "K-Level Studio" }
+      },
+      {
+        "@type": "Course",
+        "name": "K-Level: Korean Deck — Season 1 (Everyday Nuance)",
+        "description": "Twelve handcrafted lessons on everyday Korean nuance, each with a literal meaning, the real-life meaning, an original 2-line dialogue, tap-to-listen audio, and a 1-question mastery check.",
+        "inLanguage": "ko",
+        "provider": { "@type": "Organization", "name": "K-Level Studio" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <noscript>
+    <div class="noscript-banner" role="alert">
+      K-Level needs JavaScript to run its lessons, placement check and result card. Please enable JavaScript in your browser — nothing is uploaded and no account is needed.
+    </div>
+  </noscript>
 
   <header class="site-nav" id="top">
     <div class="wrap nav-inner">
@@ -29,7 +81,10 @@
         <span class="brand-mark" aria-hidden="true">K</span>
         <span class="brand-text">K·LEVEL <span class="brand-sub">Korean Deck</span></span>
       </a>
-      <nav class="nav-links" aria-label="Primary">
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="nav-links" id="navMenu" aria-label="Primary">
         <a href="#test">Level check</a>
         <a href="#deck">Deck</a>
         <a href="#league">League</a>
@@ -49,9 +104,9 @@
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Season 1 · Everyday Nuance · 12 cards</p>
           <h1 id="heroTitle">Understand <span class="hl">real Korean</span> without subtitles.</h1>
           <p class="hero-lead">
-            Collect 100 everyday cards, climb the weekly league, and finally catch what people
-            <em>actually</em> mean. Each card gives you one word, its hidden nuance, a fresh 2-line
-            dialogue, native audio, and a 1-question check to unlock it.
+            Collect 100 everyday cards across the seasons — 12 in Season 1 today. Climb the weekly
+            league and finally catch what people <em>actually</em> mean. Each card gives you one word,
+            its hidden nuance, a fresh 2-line dialogue, tap-to-listen audio, and a 1-question check to unlock it.
           </p>
           <div class="hero-ctas">
             <a class="btn btn-coral btn-lg" href="#deck" id="heroStart">Start Free — 12 Cards</a>
@@ -99,21 +154,21 @@
         <div class="loop-step">
           <span class="loop-num">01</span>
           <div>
-            <h3>Take the 5-question check</h3>
+            <h2 class="loop-title">Take the 5-question check</h2>
             <p>Get your starting badge — Bronze, Silver, or Gold — with an unofficial TOPIK-feel guide.</p>
           </div>
         </div>
         <div class="loop-step">
           <span class="loop-num">02</span>
           <div>
-            <h3>Unlock one card at a time</h3>
+            <h2 class="loop-title">Unlock one card at a time</h2>
             <p>Read the 2-line dialogue, tap Listen, pass the 1-question check. The card is yours, every time.</p>
           </div>
         </div>
         <div class="loop-step">
           <span class="loop-num">03</span>
           <div>
-            <h3>Climb the league, share your card</h3>
+            <h2 class="loop-title">Climb the league, share your card</h2>
             <p>XP feeds your weekly standing. Export a result PNG for TikTok, IG Stories, or X.</p>
           </div>
         </div>
@@ -155,7 +210,7 @@
             <h2 id="deckTitle">Collect 12 handcrafted Korean cards</h2>
             <p class="section-lead">
               One everyday word per card — its literal meaning, what it <em>really</em> means, an original
-              2-line dialogue, native audio, and a 1-question check. Unlock is deterministic: finish the
+              2-line dialogue, tap-to-listen audio, and a 1-question check. Unlock is deterministic: finish the
               lesson, keep the card.
             </p>
           </div>
@@ -223,10 +278,10 @@
             </div>
             <span class="pill pill-warn">Sample preview</span>
           </div>
-          <div class="league-tabs" id="leagueTabs" role="tablist" aria-label="League tier">
+          <div class="league-tabs" id="leagueTabs" role="group" aria-label="League tier">
             <!-- Rendered by app.js -->
           </div>
-          <div class="league-meta" id="leagueMeta"></div>
+          <div class="league-meta" id="leagueMeta" aria-live="polite"></div>
           <ol class="league-list" id="leagueList">
             <!-- Rendered by app.js -->
           </ol>
@@ -415,7 +470,7 @@
         <p class="footer-contact">Contact: <a data-contact href="mailto:hello@klevel.example">hello@klevel.example</a></p>
       </div>
       <div class="footer-col">
-        <h4>Explore</h4>
+        <h3>Explore</h3>
         <a href="#test">K-Level check</a>
         <a href="#deck">Season 1 deck</a>
         <a href="#league">Weekly league</a>
@@ -423,7 +478,7 @@
         <a href="#pricing">Pricing</a>
       </div>
       <div class="footer-col">
-        <h4>Legal</h4>
+        <h3>Legal</h3>
         <a href="#privacy">Privacy notice</a>
         <a href="#terms">Terms of use</a>
         <a href="#topik">Unofficial TOPIK notice</a>

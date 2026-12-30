@@ -24,11 +24,21 @@ Live: https://godkal.github.io/k-level-korean-deck/
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Single page, semantic sections and modals |
-| `styles.css` | Mobile-first editorial design system |
+| `index.html` | Single page, semantic sections and modals, CSP/referrer meta, JSON-LD, canonical/OG/Twitter tags |
+| `styles.css` | Mobile-first editorial design system, `:focus-visible`, print and reduced-motion styles |
 | `data.js` | Season 1 cards, dialogue, quizzes, placement questions, sample league data |
 | `app.js` | State (`localStorage`), placement test, deck, modal lessons, league, canvas share card, checkout modal, speech |
-| `config.js` | `checkoutUrl`, `waitlistEndpoint`, `contactEmail`, `founderPrice`, `siteUrl` |
+| `config.js` | `checkoutUrl`, `waitlistEndpoint`, `contactEmail`, `founderPrice`, `siteUrl` (URLs are accepted only when `https://`) |
+| `site.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Installable web-app manifest and icons |
+| `favicon.svg`, `og-image.png`, `robots.txt`, `sitemap.xml`, `.nojekyll` | Icons, social preview, crawler hints |
+
+## Security notes
+
+- Content-Security-Policy `<meta>`: scripts only from this origin, styles from this origin + Google Fonts, fonts from `fonts.gstatic.com`, images from self/data/blob, network fetch only to `https:` endpoints (the optional waitlist endpoint). No inline event handlers, no inline scripts.
+- `checkoutUrl` and `waitlistEndpoint` are validated at runtime with `new URL()`: only `https://` URLs without credentials are accepted — `javascript:`, `data:`, `http:` and protocol-relative values are ignored.
+- Dynamic text is written with `textContent` or escaped before `innerHTML`; `localStorage` state is rebuilt field-by-field from an allow-list (bounds-clamped numbers, known card ids only, safe-key checks against `__proto__`/`constructor`/`prototype`), and storage access is wrapped in `try/catch` for private mode and quota errors.
+- Waitlist submission disables the button and ignores repeat submits while a request is pending; the email check is a linear-time validator (no backtracking regex).
+- Zero cookies, zero analytics, zero third-party scripts.
 
 ## Turning on live checkout (takes ~2 minutes)
 
