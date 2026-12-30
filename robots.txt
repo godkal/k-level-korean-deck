@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://godkal.github.io/k-level-korean-deck/sitemap.xml
